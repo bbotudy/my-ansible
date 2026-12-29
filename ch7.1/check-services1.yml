@@ -1,0 +1,12 @@
+---
+- hosts: all
+  tasks:
+    - name: Check ssh and rsyslog state               # 모듈 밖은 안해줘도 됨
+############################################## 루프의 영향 범위
+      ansible.builtin.service:          
+        name: "{{ item }}"                            # 모듈 안에서는 ""
+        state: started
+############################################## 루프의 영향 범위
+      loop:
+        - sshd
+        - rsyslog 

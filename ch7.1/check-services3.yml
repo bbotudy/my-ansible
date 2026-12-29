@@ -1,0 +1,11 @@
+---
+- hosts: all
+  vars_files:
+    vars.yml
+    
+  tasks:
+    - name: Check sshd and rsyslog state               # 모듈 밖은 안해줘도 됨
+      ansible.builtin.service:          
+        name: "{{ item }}"                            # 모듈 안에서는 ""
+        state: started
+      loop: "{{ services }}"
